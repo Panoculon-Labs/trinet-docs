@@ -87,6 +87,12 @@ Start with the [status light](../get-started/led-indications.md) — it usually 
     Run the toolkit's [repair script](../toolkit/inspect-and-repair.md#recording-shows-only-one-second-repair-it)
     — it fixes the file index without re-encoding.
 
+??? question "My recordings are dated 1980, 1970 or 2021"
+    The camera's clock was not set when it recorded. Before a session, connect the camera to the
+    Trinet app and check **Camera settings → Camera clock**. To fix takes already recorded, give
+    them their real start time with the toolkit's
+    [set recording time tool](../toolkit/set-recording-time.md); the video and data are not changed.
+
 ??? question "I can't open the .imu or .vts files"
     They are binary data files. Use the [Python toolkit](../toolkit/index.md) or the
     [SDK](../sdk/index.md), or see [File formats](../data/file-formats.md).

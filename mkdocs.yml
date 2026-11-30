@@ -173,6 +173,7 @@ nav:
       - View a kit take in sync: toolkit/kit-takes.md
       - Export to MCAP / ROS 2: toolkit/mcap.md
       - Put recordings on UTC: toolkit/wireless-utc.md
+      - Fix recording dates: toolkit/set-recording-time.md
       - Ingest SD cards: toolkit/ingest.md
       - Stereo and 3D: toolkit/stereo-and-3d.md
   - Calibration:

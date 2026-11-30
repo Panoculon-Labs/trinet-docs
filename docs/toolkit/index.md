@@ -15,6 +15,7 @@ toolkit for Trinet recordings. It can:
   one timeline;
 - **export** to [MCAP](mcap.md) for Foxglove and ROS 2;
 - put card recordings on **[UTC time](wireless-utc.md)**;
+- **[fix the dates](set-recording-time.md)** of recordings made while the camera's clock was not set;
 - **package** SD cards into upload-ready data deliveries;
 - run **stereo depth**, motion HUDs and stereo-inertial odometry on stereo takes.
 
@@ -61,6 +62,7 @@ the repository and undistorts a frame.
 - [:material-watch: **View a kit take in sync**](kit-takes.md) — match takes across cards by `grp` number, head + wrists side by side
 - [:material-database-export: **Export to MCAP / ROS 2**](mcap.md) — one file for Foxglove and ROS 2
 - [:material-clock-outline: **Put recordings on UTC**](wireless-utc.md) — using the app's wireless log
+- [:material-calendar-edit: **Fix recording dates**](set-recording-time.md) — recordings dated 1980 or 2021
 - [:material-package-variant: **Ingest SD cards**](ingest.md) — upload-ready deliveries with metadata
 - [:material-cube-outline: **Stereo and 3D**](stereo-and-3d.md) — depth, motion HUD, VIO
 - [:material-target: **Get your camera's calibration**](../calibration/get-calibration.md) — from an MP4, over USB or NCM
