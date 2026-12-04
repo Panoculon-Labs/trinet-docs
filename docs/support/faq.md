@@ -130,7 +130,9 @@ description: Frequently asked questions about Trinet cameras — recording lengt
 
 ??? question "Does Trinet work with ROS 2, MCAP, Foxglove or LeRobot?"
     Recordings export to [MCAP](../toolkit/mcap.md) for Foxglove and ROS 2. The open file formats and
-    Python reader make conversion to other dataset formats straightforward.
+    Python reader make conversion to other dataset formats straightforward. For an example of
+    Wrist Kit recordings as a LeRobot v3.0 dataset, see the
+    [annotated samples](../data/sample-data.md#annotated-samples).
 
 ??? question "Is there an iPhone app?"
     iPhones connect to Trinet Mono — and to Trinet Stereo and Stereo GS with camera firmware 0.5.13
