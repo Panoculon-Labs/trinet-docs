@@ -9,8 +9,7 @@ description: What's new in the Trinet Android app and SDK, the iOS SDK, the Pyth
 
 The Trinet app, the Android SDK and the SDK demo app share one version number. Get the app from
 [Google Play](https://play.google.com/store/apps/details?id=com.panoculonlabs.trinet); the SDK and demo
-APK are on [GitHub Releases](https://github.com/Panoculon-Labs/Trinet-SDK/releases). The newest SDK
-build there is 0.5.3; the app releases after it are on Google Play.
+APK are on [GitHub Releases](https://github.com/Panoculon-Labs/Trinet-SDK/releases).
 
 ### 0.5.7 — 18 November 2026 { #057 }
 
