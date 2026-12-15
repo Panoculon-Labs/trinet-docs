@@ -22,6 +22,9 @@ APK are on [GitHub Releases](https://github.com/Panoculon-Labs/Trinet-SDK/releas
 - **SD encryption** card in Camera settings: install, replace or remove the camera's recording key.
   The private key is used only on the phone. See [Encrypted recordings](../data/encryption.md).
 - Needs camera firmware [0.5.16](release-notes.md#0516) for these features.
+- **Android SDK 0.5.7** (15 December 2026): the AAR on GitHub now has every control from 0.5.4–0.5.7
+  — noise reduction, split recordings, 180° flip, `.wav` audio, camera clock, apply state and
+  SD-encryption keys. See the [API overview](../sdk/android/api.md).
 
 ### 0.5.6 — 30 October 2026 { #056 }
 

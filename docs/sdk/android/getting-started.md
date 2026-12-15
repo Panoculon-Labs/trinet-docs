@@ -16,7 +16,7 @@ description: Add the Trinet SDK to an Android project, set up the manifest and U
 
 ## Install
 
-Download `trinet-sdk-0.5.3.aar` from the [SDK repository](https://github.com/Panoculon-Labs/Trinet-SDK/tree/main/aar)
+Download `trinet-sdk-0.5.7.aar` from the [SDK repository](https://github.com/Panoculon-Labs/Trinet-SDK/tree/main/aar)
 and add it as a flat-dir dependency. A flat AAR carries no POM, so declare its runtime dependencies
 yourself.
 
@@ -37,7 +37,7 @@ android {
 }
 
 dependencies {
-    implementation(":trinet-sdk-0.5.3@aar")
+    implementation(":trinet-sdk-0.5.7@aar")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 

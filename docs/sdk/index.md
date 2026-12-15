@@ -11,7 +11,7 @@ files the camera writes, frame-accurate playback, camera settings, calibration a
 
 | Platform | Distribution | Version | Transport |
 |---|---|---|---|
-| **Android** | Prebuilt AAR (`com.panoculon:trinet-sdk:0.5.3`) + demo APK on [Releases](https://github.com/Panoculon-Labs/Trinet-SDK/releases) | 0.5.3 | USB webcam (UVC) |
+| **Android** | Prebuilt AAR (`com.panoculon:trinet-sdk:0.5.7`) + demo APK on [Releases](https://github.com/Panoculon-Labs/Trinet-SDK/releases) | 0.5.7 | USB webcam (UVC) |
 | **iOS** | Swift source via Swift Package Manager (`from: "0.5.4"`) | 0.3.5 | USB network (iPhone mode) |
 
 ## Camera compatibility
@@ -32,8 +32,9 @@ firmware can't do something, the SDK reports that (a `null`, `-1` or `false`) in
 | Both eyes in one side-by-side frame (3840×1080) | — | — | — | ✓ | ✓ |
 
 Some controls depend on the camera's **firmware** rather than its generation — for example
-`setVideoCodec` (firmware 0.5.7+) and `getWirelessBroadcast` (0.5.9+). **Feature-detect, don't
-version-detect:** call the getter and check for `null`.
+`setVideoCodec` (firmware 0.5.7+), `getWirelessBroadcast` (0.5.9+), split recordings, the 180°
+flip and the `.wav` audio copy (0.5.12+), and `getApplyState` and the SD-encryption key controls
+(0.5.16+). **Feature-detect, don't version-detect:** call the getter and check for `null`.
 
 ## Android in five minutes
 

@@ -94,7 +94,8 @@ In Xcode: **File → Add Package Dependencies…**, enter the repository URL, ch
 
 !!! note "Which version to pin"
     The repository ships the Android and iOS SDKs under one tag series. Tag `v0.5.4` carries iOS SDK
-    0.3.5, so pin `from: "0.5.4"`. Older tags carry older iOS code — `v0.5.3` has iOS 0.2.1.
+    0.3.5, so pin `from: "0.5.4"`; `v0.5.7` (the Android 0.5.7 release) carries the same iOS code.
+Older tags carry older iOS code — `v0.5.3` has iOS 0.2.1.
 
 ### Quick start
 
