@@ -28,6 +28,7 @@ A 64-byte header followed by one fixed-size record per motion sample.
 | Accelerometer and gyroscope ranges | e.g. ±8 g, ±2000 °/s |
 | Start times | First sample and first video frame, on the camera clock |
 | Device ID | The camera's public 128-bit identifier |
+| Timing gaps | How many times the camera was held up for more than a second and the motion data restarted with a gap (firmware 0.5.17 or newer). The timestamps on both sides of a gap are correct |
 
 Each sample holds its **timestamp** (nanoseconds, camera clock), **acceleration** (m/s², gravity
 included), **angular rate** (rad/s), **magnetic field** (µT, on cameras with a live magnetometer),

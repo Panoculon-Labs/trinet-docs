@@ -17,7 +17,7 @@ with headroom for slow moments inside the card.
 | **Speed class** | **V30** or higher (usually also marked **U3**) — see the [SD Association's speed classes ↗](https://www.sdcard.org/developers/sd-standard-overview/speed-class/) |
 | **Type** | microSDXC (or microSDHC for 32 GB) from a well-known brand; **high-endurance** cards are the best choice for long, repeated recording sessions |
 | **Capacity** | 64 GB or more for Trinet Mono; 128 GB or more for Trinet Stereo and Stereo GS; cards up to 256 GB are tested |
-| **Format** | **exFAT** — FAT32 limits single files to 4 GB, which ends long takes early |
+| **Format** | **exFAT** — required. FAT32 limits single files to 4 GB, which ended long takes early, so the camera refuses FAT32 cards (firmware 0.5.17 on Mono, 0.5.18 on Stereo and Stereo GS) |
 
 **Avoid** cards with only a Class 10 or U1 mark, unbranded or very cheap cards, and cards bought from
 unknown sellers — counterfeit cards report a false size and corrupt recordings as they fill up.
@@ -86,8 +86,10 @@ smaller for the same quality, but not every player or pipeline supports it.
 
 Recordings are never overwritten.
 
-- **Trinet Mono:** when the card is nearly full, the take is saved and recording stops. The light
-  blinks red rapidly until you replace the card and reconnect power.
+- **Trinet Mono:** when the card is nearly full, the take is saved and recording stops while there
+  is still room to save it properly. The light blinks red rapidly until you insert a card with free
+  space; with firmware 0.5.17 or newer it turns green within a few seconds (earlier firmware needs
+  power reconnected).
 - **Trinet Stereo / Stereo GS:** the take is saved and recording stops; the light blinks red for
   about three seconds and returns to green. A stereo camera won't start a new take when less than
   about 256 MB is free.
@@ -102,5 +104,14 @@ Recordings are never overwritten.
 
 ## Formatting
 
-Format new cards as exFAT in your computer before first use. The camera creates its `Trinet` folder
-automatically.
+Format new cards as **exFAT** in your computer before first use. The camera creates its `Trinet`
+folder automatically.
+
+A card formatted FAT32 is refused: the light blinks red when you press the button and
+[Wireless status](../app/wireless-status.md) shows the card as not OK. Copy off any recordings and
+format it exFAT.
+
+!!! warning "Cards of 32 GB or less usually come as FAT32"
+    microSDHC cards (32 GB and smaller) are sold formatted FAT32, and the SD Memory Card Formatter
+    always formats them FAT32. Choose **exFAT** in your computer's own format dialog for those, or
+    use a 64 GB or larger card, which comes as exFAT.

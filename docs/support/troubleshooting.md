@@ -14,6 +14,14 @@ Start with the [status light](../get-started/led-indications.md) — it usually 
     power-cycle the camera. If it continues, try another card and make sure it is formatted
     **exFAT** — see [Memory cards](../power-and-care/memory-cards.md).
 
+??? question "The light is yellow after I stop recording"
+    Solid yellow (firmware 0.5.17 on Mono, 0.5.18 on Stereo and Stereo GS) means a take is on the card
+    but could not be completely saved. It is safe to unplug, and you can keep recording. The camera
+    tries again the next time it starts; if it still can't, it marks the take `.unfinalizable` and you
+    can finish it on a computer — see
+    [A take that was not completely saved](../get-started/files-on-the-card.md#a-take-that-was-not-completely-saved).
+    If it happens often, try another [card](../power-and-care/memory-cards.md).
+
 ??? question "The light stays white for a long time after power-on"
     White at start-up is normal: the camera is processing recordings from earlier sessions — for
     example repairing a take after power was pulled mid-recording. This can take a while on a large
@@ -23,11 +31,22 @@ Start with the [status light](../get-started/led-indications.md) — it usually 
     - Wait for **green** — the button is ignored while the light is white.
     - A short **red** light means recording couldn't start: check the card has free space, then try
       again.
-    - After a card-full stop on Mono, replace the card and reconnect power before recording again.
+    - A **fast red blink** when you press the button can mean the card is formatted **FAT32**, which
+      firmware 0.5.17 (Mono) and 0.5.18 (Stereo) refuse. Copy your recordings off and format the card
+      exFAT — see [Formatting](../power-and-care/memory-cards.md#formatting).
+    - After a card-full stop on Mono, insert a card with space. With firmware 0.5.17 or newer the light
+      turns green within a few seconds; on earlier firmware reconnect power before recording again.
 
 ??? question "The recording stopped by itself"
     - **Fast red blink:** the card is full — see [Memory cards](../power-and-care/memory-cards.md).
-    - **Mono, after 8 hours:** takes are saved automatically at 8 hours; tap to record again.
+    - **Red blinks after recording for a while** (three blinks on Mono; a fast blink for about 3 s on
+      Stereo): no video reached the card for 20 seconds, so the camera ended the take and saved what it
+      had. The card is usually too slow or worn out — see
+      [If a recording has gaps](../power-and-care/memory-cards.md#if-a-recording-has-gaps).
+    - **Mono, after 8 hours, with firmware before 0.5.17:** takes were saved automatically at 8 hours;
+      tap to record again. From 0.5.17 there is no limit.
+    - **After about 55 minutes (Stereo) or 70 minutes (Mono) on firmware before 0.5.17 / 0.5.18:** the
+      card is formatted FAT32, which cuts files at 4 GB. Format it exFAT.
     - **Mono, light stayed blue with no new file for a few minutes:** a cooling pause; recording
       resumes by itself as the next part.
     - **Stereo, solid red then off:** the camera overheated and switched off — see

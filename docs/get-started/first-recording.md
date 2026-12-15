@@ -10,8 +10,8 @@ involved.
 
 <ol class="steps" markdown>
 
-<li markdown>**Insert a memory card.** Use a **V30** microSD card formatted as exFAT
-([recommended cards](../power-and-care/memory-cards.md#recommended-cards)). Insert it before powering the camera.
+<li markdown>**Insert a memory card.** Use a **V30** microSD card formatted as **exFAT** — the camera
+refuses FAT32 cards ([recommended cards](../power-and-care/memory-cards.md#recommended-cards)). Insert it before powering the camera.
 <div class="photo-row"><figure><img class="product-shot" src="../../assets/images/product/insert-sd-card.webp" alt="Inserting a microSD card into the camera" loading="lazy"><figcaption>Slide the card in, contacts first.</figcaption></figure><figure><img class="product-shot" src="../../assets/images/product/sd-card-inserted.webp" alt="microSD card fully inserted" loading="lazy"><figcaption>Fully inserted.</figcaption></figure></div>
 </li>
 
@@ -37,7 +37,9 @@ ready.
 </li>
 
 <li markdown>**Press again to stop.** The light turns <span class="led led-white"></span> **white**
-while the camera finishes saving the take, then <span class="led led-green"></span> **green**.
+while the camera finishes saving the take, then <span class="led led-green"></span> **green** once
+the take is completely saved. (<span class="led led-yellow"></span> **Yellow** instead means the take
+is on the card but not completely saved — see [LED indications](led-indications.md).)
 
 <div class="admonition danger"><p class="admonition-title">Don't unplug while the light is white</p><p>White means the take is still being written. Wait for green before removing power or the card.</p></div>
 
@@ -52,8 +54,8 @@ Your recordings are in the `Trinet` folder — see [Files on the card](files-on-
 
 - **Look at the data.** The `.imu` and `.vts` files are binary; open them with the
   [Python toolkit](../toolkit/index.md), which can also draw the motion data over the video.
-- **Record for hours.** Mono takes are saved automatically after 8 hours; Stereo takes have no
-  limit. Check [power](../power-and-care/index.md) and [heat](../power-and-care/thermal.md) for long
+- **Record for hours.** Takes have no length limit (Mono firmware before 0.5.17 saved takes
+  automatically after 8 hours). Check [power](../power-and-care/index.md) and [heat](../power-and-care/thermal.md) for long
   sessions.
 - **Multiple cameras?** A [Wrist Kit](wrist-kit-setup.md) starts and stops every camera together.
 - **Something unexpected?** See [LED indications](led-indications.md) and

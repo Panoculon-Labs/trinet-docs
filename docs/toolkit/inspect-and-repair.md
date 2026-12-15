@@ -52,11 +52,25 @@ python3 scripts/repair_recordings.py /path/to/recordings -r --backup  # subfolde
 python3 scripts/repair_recordings.py /path/to/recordings --dry-run    # show what would change
 ```
 
-Standard-library Python only; no `ffmpeg` needed.
+Needs only NumPy — no `ffmpeg`.
 
-!!! note "Repairing after power loss is automatic"
+### Finish a take the camera did not { #finish-a-take-the-camera-did-not }
+
+The same script finishes takes the camera did not: a take with an `.inprogress` file (power was
+lost, or the card was copied before the camera could repair it) or an `.unfinalizable` file (the
+camera tried three times and gave up — see
+[Files on the card](../get-started/files-on-the-card.md#a-take-that-was-not-completely-saved)). It
+rebuilds the index over every frame on the card, closes a cut-off last second keeping its whole
+frames, trims the motion and timing files to whole records and removes the `.inprogress` marker.
+Video and audio are never re-encoded or moved, and an interrupted run can simply be repeated.
+Delete an `.unfinalizable` file yourself once the take plays.
+
+Run it on the folder of the take (with `-r` for a whole card or a kit). Takes the camera has already
+finished, and [encrypted](../data/encryption.md) takes, are left as they are.
+
+!!! note "The camera usually does this itself"
     Takes interrupted by a power loss are repaired **by the camera** the next time it starts with
-    that card. This script is for player and uploader compatibility.
+    that card. Use the script for cards copied before that, and for `.unfinalizable` takes.
 
 ## Data from a USB capture
 

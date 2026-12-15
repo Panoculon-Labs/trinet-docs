@@ -9,7 +9,8 @@ description: What's new in the Trinet Android app and SDK, the iOS SDK, the Pyth
 
 The Trinet app, the Android SDK and the SDK demo app share one version number. Get the app from
 [Google Play](https://play.google.com/store/apps/details?id=com.panoculonlabs.trinet); the SDK and demo
-APK are on [GitHub Releases](https://github.com/Panoculon-Labs/Trinet-SDK/releases).
+APK are on [GitHub Releases](https://github.com/Panoculon-Labs/Trinet-SDK/releases). The newest SDK
+build there is 0.5.3; the app releases after it are on Google Play.
 
 ### 0.5.7 — 18 November 2026 { #057 }
 
@@ -22,6 +23,28 @@ APK are on [GitHub Releases](https://github.com/Panoculon-Labs/Trinet-SDK/releas
 - **SD encryption** card in Camera settings: install, replace or remove the camera's recording key.
   The private key is used only on the phone. See [Encrypted recordings](../data/encryption.md).
 - Needs camera firmware [0.5.16](release-notes.md#0516) for these features.
+
+### 0.5.6 — 30 October 2026 { #056 }
+
+- **Camera clock:** the app sets the camera's clock (UTC) from the phone every time it sees the
+  camera, including on the update screen, so card recordings carry the right date. New
+  [Camera clock](../app/camera-settings.md#camera-clock) card with *Sync with this phone*, which
+  also says whether the camera keeps its time while switched off.
+
+### 0.5.5 — 21 October 2026 { #055 }
+
+- **[Split recordings](../app/camera-settings.md#set-split-recordings-chunking)** (chunking): save
+  long card recordings as a series of 5–60 minute takes.
+- **Rotate picture 180°** for a camera worn upside-down. On stereo cameras the eyes and the
+  calibration follow, so no recalibration is needed. Kept by *Restore defaults*.
+- **Recording audio format:** *AAC + uncompressed .wav* writes a `.wav` copy of the audio beside each
+  card recording; the MP4 is unchanged.
+- Needs camera firmware [0.5.13](release-notes.md#0513) or newer for these settings.
+
+### 0.5.4 — 5 October 2026 { #054 }
+
+- **Temporal noise reduction** switch in Camera settings → Picture, for Trinet Stereo GS (needs
+  camera firmware [0.5.10](release-notes.md#0510)).
 
 ### 0.5.3 — 28 September 2026 { #053 }
 
@@ -101,13 +124,47 @@ APK are on [GitHub Releases](https://github.com/Panoculon-Labs/Trinet-SDK/releas
 
 ## iOS SDK
 
-The iOS SDK is at **0.2.1** (23 June 2026). See [iOS SDK](../sdk/ios.md).
+The iOS SDK is at **0.3.5** (24 October 2026; repository tag `v0.5.4`). See [iOS SDK](../sdk/ios.md).
+
+### 0.3.3 – 0.3.5 — 24 October 2026 { #ios-035 }
+
+- Recording keeps running when the app goes to the background or the phone locks.
+- No freezes when you tap Record, Stop or Share; the live preview and motion plot no longer load the
+  main thread.
+- Fixed a crash when switching to Record; the *Storage on Trinet* view was removed.
+
+### 0.3.2 — 19 October 2026 { #ios-032 }
+
+- New camera controls: split recordings, rotate picture 180° and the `.wav` audio copy (camera
+  firmware [0.5.13](release-notes.md#0513)).
+
+### 0.3.0 – 0.3.1 — 7–16 October 2026 { #ios-031 }
+
+- **Stereo cameras** in iPhone mode: side-by-side preview with a left / both / right lens switch and
+  the stereo calibration.
+- H.265 live stream, audio recorded into phone recordings, silent preview, and the full set of camera
+  controls.
+
+### 0.2.1 — 23 June 2026 { #ios-021 }
+
+- Trinet Mono in iPhone mode (stereo cameras came with 0.3.0).
 
 ## Python toolkit (Trinet-tools)
 
 [Trinet-tools](https://github.com/Panoculon-Labs/Trinet-tools) is updated continuously on its `main`
 branch.
 
+- **November 2026** — [Fix recording dates](../toolkit/set-recording-time.md)
+  (`set_recording_time.py`) for takes recorded while the camera's clock was not set.
+  [Decrypt encrypted recordings](../data/encryption.md) (`decrypt_recordings.py`).
+  [MCAP export](../toolkit/mcap.md) without `ffmpeg`, with kits on one clock and time windows.
+  `repair_recordings.py` now also [finishes takes a power cut left unfinished](../toolkit/inspect-and-repair.md#finish-a-take-the-camera-did-not).
+  Cut a recording to a shorter segment that is itself a Trinet recording (`cut_recording.py`).
+- **October 2026** — [Check a recording or kit take](../toolkit/visualize.md) (`check_recording.py`):
+  frame drops, frame rate, bitrate, motion data and kit sync. Read a camera's calibration from a
+  recording, over USB or in iPhone mode ([`get_calibration.py`](../calibration/get-calibration.md)),
+  and a stereo calibration field check ([`check_calibration.py`](../calibration/use-a-calibration.md)).
+  `resync_take.py` puts long multi-camera takes on the master camera's clock.
 - **September 2026** — New [wireless UTC tool](../toolkit/wireless-utc.md): combines the app's
   wireless status export with card recordings and gives every take, and optionally every frame, a UTC
   time with an error estimate; corrects for an inaccurate phone clock (in a field check, three

@@ -8,8 +8,8 @@ description: Frequently asked questions about Trinet cameras — recording lengt
 ## Recording
 
 ??? question "Can Trinet record a full working shift (4–8 hours) without a phone?"
-    Yes. Record to the memory card with the button. Mono saves each take automatically at 8 hours;
-    Stereo takes have no limit. Plan the **card** (about 7 GB/h Mono, about 10 GB/h Stereo —
+    Yes. Record to the memory card with the button; takes have no length limit. (Mono firmware before
+    0.5.17 saved each take automatically at 8 hours.) Plan the **card** (about 7 GB/h Mono, about 10 GB/h Stereo —
     [Memory cards](../power-and-care/memory-cards.md)) and **power** (a 10 000 mAh bank runs a Stereo
     camera for roughly 15 hours — [Power](../power-and-care/index.md)).
 
@@ -29,19 +29,27 @@ description: Frequently asked questions about Trinet cameras — recording lengt
 
 ??? question "Does the camera split long recordings into several files?"
     Only if you turn on [split recordings](../app/camera-settings.md#set-split-recordings-chunking) —
-    otherwise each take is one file set. On Mono a new part is also started after a cooling pause, and
-    takes are saved at 8 hours. On Mono, splitting needs firmware 0.5.16 or newer.
+    otherwise each take is one file set. On Mono a new part is also started after a cooling pause (and,
+    before firmware 0.5.17, at 8 hours). On Mono, splitting needs firmware 0.5.16 or newer.
 
 ??? question "Can recordings on the card be encrypted?"
     Yes, with firmware 0.5.16 or newer: the camera encrypts everything it writes to the card with a
     key only you hold. See [Encrypted recordings](../data/encryption.md), including what happens if a
     wrong key file is used or the key is lost.
 
-??? question "What is the `.inprogress` file next to a Stereo take?"
-    It marks a take that was not completely saved: power was lost while recording, or while the light
-    was white. The video plays up to that point, and the camera repairs the take automatically the next
-    time it starts with that card. Stop the recording and wait for green before unplugging. See
-    [Files on the card](../get-started/files-on-the-card.md#trinet-stereo-and-stereo-gs).
+??? question "What is the `.inprogress` or `.unfinalizable` file next to a take?"
+    `.inprogress` marks a take that was not completely saved: power was lost while recording or while
+    the light was white, or the camera could not finish saving it. The video plays up to that point,
+    and the camera repairs the take automatically the next time it starts with that card. After three
+    failed tries it renames the marker `.unfinalizable` and leaves the take for you to finish on a
+    computer with the [repair script](../toolkit/inspect-and-repair.md#finish-a-take-the-camera-did-not).
+    Stop the recording and wait for green before unplugging. See
+    [Files on the card](../get-started/files-on-the-card.md#a-take-that-was-not-completely-saved).
+
+??? question "Can I use a FAT32 memory card?"
+    No. From firmware 0.5.17 (Mono) and 0.5.18 (Stereo, Stereo GS) the camera refuses to record on a
+    FAT32 card — FAT32 cuts every file at 4 GB, which used to end long takes early. Format the card
+    exFAT. See [Memory cards](../power-and-care/memory-cards.md#formatting).
 
 ??? question "Why are the left and right files of a Stereo take different sizes?"
     Each eye is encoded separately, so the two videos are never exactly the same size. The `.vts`

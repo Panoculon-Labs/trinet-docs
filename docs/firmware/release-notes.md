@@ -8,6 +8,69 @@ description: What's new in every Trinet camera firmware release, from 0.2.0 to t
 Newest first. Products: **Mono** = Trinet Mono, **Stereo** = Trinet Stereo, **Stereo GS** = Trinet
 Stereo GS. To update, see [Update the firmware](index.md).
 
+## 0.5.18 (Stereo, Stereo GS) and 0.5.17 (Mono) — 12 December 2026 { #0518 }
+<span class="trinet-badge">Mono</span> <span class="trinet-badge">Stereo</span> <span class="trinet-badge">Stereo GS</span>
+
+A recording-safety release: the status light now tells you the truth about every take. Trinet Mono
+gets it as **0.5.17**, Trinet Stereo and Stereo GS as **0.5.18**.
+
+- **Green means the take is completely saved.** After you stop, the light turns green only once
+  the take is fully saved. If the camera could not finish saving it, the light turns
+  <span class="led led-yellow"></span> **solid yellow** instead: the recording is on the card and
+  it is safe to unplug, and the camera tries again the next time it starts. After three failed
+  tries the take is marked with a `.unfinalizable` file, for repair on a computer — see
+  [Files on the card](../get-started/files-on-the-card.md#a-take-that-was-not-completely-saved).
+  Before, the light could turn green over a take that was not completely saved.
+  [Wireless status](../app/wireless-status.md) shows such a take as *Stopped unexpectedly*.
+- **If the camera stops saving video, you see it.** When no video reaches the card for 20 seconds,
+  the camera ends the take, blinks red, saves what it has and returns to green (or yellow). In a
+  kit, the whole kit stops. Before, the light could stay blue with nothing being saved — on Stereo,
+  a split recording could even run to its full length with empty video files.
+- **FAT32 cards are refused.** FAT32 cuts every file at 4 GB — about 55 minutes of one Stereo eye,
+  about 70 minutes on Mono — while the light stayed blue. The camera now won't record on a FAT32
+  card: the light blinks red and Wireless status shows the card as not OK. Format the card
+  **exFAT** — see [Memory cards](../power-and-care/memory-cards.md#formatting).
+- **Long recordings finish reliably**, however long they are. Very long takes (many hours) could
+  run out of memory while being saved and were left unfinished.
+- In a split recording, a part that could not be finished no longer ends the recording.
+- <span class="trinet-badge">Mono</span> **No 8-hour limit.** A take records until you stop it or
+  the card is full. Before, takes were saved and stopped at 8 hours.
+- <span class="trinet-badge">Mono</span> **Saving is much faster** — the white light after a stop
+  no longer grows by about two minutes per hour of recordings on the card.
+- <span class="trinet-badge">Mono</span> **Room to finish.** Recording stops while there is still
+  enough space on the card to save the take properly. After a card-full or FAT32 stop, insert a
+  card with space (or reformat it as exFAT) and the camera turns green within a few seconds — no
+  need to disconnect power.
+- <span class="trinet-badge">Mono</span> **Motion-data timing survives a stall**, as on Stereo from
+  [0.5.17](#0517).
+
+## 0.5.17 (Stereo, Stereo GS) — 25 November 2026 { #0517 }
+<span class="trinet-badge">Stereo</span> <span class="trinet-badge">Stereo GS</span>
+
+Trinet Mono 0.5.17 is the recording-safety release [above](#0518).
+
+- **No more freezes after connecting to the app.** On some cameras, setting the camera's time —
+  which the app does every time it connects — froze the camera for a few seconds: video frames were
+  dropped and the motion-data timestamps jumped by about 2.5 seconds, then crept back over about a
+  minute and a half. A take started within about three minutes of connecting could be affected,
+  for example as a poor camera–motion calibration. Fixed.
+- **Date and time:** the app still sets the camera's clock on every connection. Without the clock
+  accessory, a Stereo camera now forgets the date when it restarts, as Trinet Mono always has —
+  connect it to the app before recording, or fit the clock accessory. See
+  [Camera clock](../app/camera-settings.md#camera-clock).
+- **Motion-data timing survives a stall.** If the camera is held up for more than a second, the
+  motion data now shows an honest gap with correct timestamps on both sides, instead of samples
+  stamped late. The `.imu` header counts these gaps.
+- If power is lost while a take is stopping, at most about one second of motion data is lost
+  (was about two).
+- <span class="trinet-badge">Stereo</span> **50 Hz mains by default** (was 60 Hz), like Stereo GS.
+  An update no longer switches a 50 Hz camera to 60 Hz. A value you saved in the app still applies;
+  in 60 Hz countries, check [Location](../app/camera-settings.md#video) after updating.
+- <span class="trinet-badge">Stereo GS</span> **New colour tuning.** Truer colour under every kind
+  of light — average colour error in daylight is about a third of what it was, skin tones included —
+  and about half the grain indoors, with noise reduction on card recordings. Cameras with
+  settings saved from the app get the new noise reduction too.
+
 ## 0.5.16 — 18 November 2026 { #0516 }
 <span class="trinet-badge">Mono</span> <span class="trinet-badge">Stereo</span> <span class="trinet-badge">Stereo GS</span>
 
@@ -70,6 +133,22 @@ Stereo GS. To update, see [Update the firmware](index.md).
   side to an app built with the [iOS SDK](../sdk/ios.md), in H.264 or H.265.
 - **New settings for apps:** split recordings, rotating the picture 180° for an upside-down mount, and
   an uncompressed `.wav` copy of the audio beside each card recording.
+
+## 0.5.10 – 0.5.12 — 3–12 October 2026 { #0510 }
+<span class="trinet-badge">Mono</span> <span class="trinet-badge">Stereo</span> <span class="trinet-badge">Stereo GS</span>
+
+- <span class="trinet-badge">Stereo</span> **Exactly 30 fps.** Stereo card recordings now run at
+  30.000 fps; they ran at 29.94 fps before. (Kits still record at about 29.7 fps
+  [on purpose](../products/wrist-kit.md).)
+- <span class="trinet-badge">Stereo</span> <span class="trinet-badge">Stereo GS</span> **Card
+  recordings hold their 10 Mbps per eye.** In calm scenes they used to come out well below it.
+- <span class="trinet-badge">Stereo GS</span> **No motion trails.** Temporal noise reduction, which
+  could leave faint trails behind fast motion, is off by default. Turn it on in
+  [Camera settings](../app/camera-settings.md#picture) (app 0.5.4) if you prefer less grain in
+  still, dim scenes.
+- <span class="trinet-badge">Stereo GS</span> Fixed cameras that restarted in the middle of a take
+  or stalled briefly; card recordings default to H.264.
+- **iPhone mode matches USB webcam mode** — the same picture and the same frame and motion timing.
 
 ## 0.5.9 — 28 September 2026 { #059 }
 <span class="trinet-badge">Mono</span> <span class="trinet-badge">Stereo</span> <span class="trinet-badge">Stereo GS</span>

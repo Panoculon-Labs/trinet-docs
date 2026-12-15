@@ -39,8 +39,10 @@ Distance is a signal-strength hint, not a measurement.
 
 Turn on alerts to be notified when:
 
-- a camera **stops unexpectedly**;
-- a camera's **memory card goes missing**;
+- a camera **stops unexpectedly** — including, with firmware 0.5.17 (Mono) or 0.5.18 (Stereo,
+  Stereo GS), a take the camera could not completely save or ended because no video was reaching the
+  card;
+- a camera's **memory card goes missing** or can't be used (for example a FAT32 card);
 - a camera is **idle while the rest of its kit is recording**.
 
 ## Background logging

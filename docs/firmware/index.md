@@ -9,6 +9,19 @@ Camera firmware updates bring new features and reliability fixes — see the
 [release notes](release-notes.md). Updates are installed from the [Trinet app](../app/index.md) on
 Android.
 
+## Latest firmware
+
+| Camera | Latest version | Released |
+|---|---|---|
+| Trinet Mono | [0.5.17](release-notes.md#0518) | 12 December 2026 |
+| Trinet Stereo | [0.5.18](release-notes.md#0518) | 12 December 2026 |
+| Trinet Stereo GS | [0.5.18](release-notes.md#0518) | 12 December 2026 |
+
+This release makes the status light reliable about every take: green only when the take is
+completely saved, <span class="led led-yellow"></span> yellow when it is on the card but not
+completely saved, and red when the camera stops saving. It also **refuses FAT32 memory cards** —
+format your cards exFAT before you update.
+
 ## Update from the app
 
 Connect the camera to your phone without its memory card, open **Update firmware** in the Trinet

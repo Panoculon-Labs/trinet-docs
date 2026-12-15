@@ -54,12 +54,8 @@ Trinet/recording/
 Left and right are as seen by the wearer. Pair left and right frames by their `.vts` files, not by
 frame position in the videos — see [Left and right on Trinet Stereo](../data/sync.md#left-and-right-on-trinet-stereo).
 
-While a take is being recorded and saved, a `take0001.inprogress` file sits next to it and is removed
-once the take is complete. If one is still there, the take was interrupted — power was lost while
-recording, or while the light was white — and the camera repairs the take automatically the next time
-it starts with that card (see [Inspect and repair](../toolkit/inspect-and-repair.md)). To avoid it, stop
-the recording and wait for the light to turn green before disconnecting power or removing the card;
-long recordings take longer to save.
+While a take is being recorded and saved, a `take0001.inprogress` file sits next to it — see
+[A take that was not completely saved](#a-take-that-was-not-completely-saved).
 
 ### Split recordings
 
@@ -80,6 +76,26 @@ camera pauses for **10–20 seconds** to finish writing the one before — the l
 is recorded during the pause, and the next take starts by itself. The take numbers run on, so the
 order is the order they were recorded in.
 
+## A take that was not completely saved
+
+While a take is being recorded and saved, an `.inprogress` file sits next to it (on Trinet Mono from
+firmware 0.5.17) and is removed once the take is completely saved. If one is still there, the take
+was not finished: power was lost while recording or while the light was white, or the camera could
+not finish saving it. The video plays up to that point.
+
+- **The camera repairs it** the next time it starts with that card (light white), and turns green
+  when done.
+- With firmware 0.5.17 (Mono) or 0.5.18 (Stereo, Stereo GS), a take the camera could not finish
+  straight after you stopped leaves the light <span class="led led-yellow"></span> **solid yellow**
+  instead of green. It is safe to unplug; the camera tries again at its next start.
+- After **three** failed tries the marker is renamed to `.unfinalizable` and the camera stops
+  trying. Copy the take to a computer and finish it with the toolkit's
+  [repair script](../toolkit/inspect-and-repair.md#finish-a-take-the-camera-did-not), then delete
+  the `.unfinalizable` file.
+
+To avoid it, stop the recording and wait for the light to turn green before disconnecting power or
+removing the card; long recordings take longer to save.
+
 ## Kit recordings
 
 Takes recorded in a [Wrist Kit](../products/wrist-kit.md) start with a shared kit prefix,
@@ -90,7 +106,8 @@ match.
 
 You may also see a few small files the camera uses for bookkeeping — for example a log written
 after a cooling pause or an automatic shutdown, a timing-telemetry file (`.tel`) next to stereo
-takes, or a temporary marker while a take is in progress. Leave them in place; the toolkit can use
+takes, a temporary marker while a take is in progress, or `.flat…tmp` files that appear briefly while
+a long take is being saved. Leave them in place; the toolkit can use
 them.
 
 !!! tip "Copy the whole folder"

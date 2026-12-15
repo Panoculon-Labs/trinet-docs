@@ -115,6 +115,7 @@
 .led-blue    { background: #3b82f6; color: #3b82f6; }
 .led-red     { background: #ef4444; color: #ef4444; }
 .led-orange  { background: #f59e0b; color: #f59e0b; }
+.led-yellow  { background: #facc15; color: #facc15; }
 .led-white   { background: #fafafa; color: #d4d4d8; }
 .led-cyan    { background: #22d3ee; color: #22d3ee; }
 .led-magenta { background: #e879f9; color: #e879f9; }

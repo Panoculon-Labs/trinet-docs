@@ -1,6 +1,6 @@
 ---
 title: Camera settings
-description: Every Trinet camera setting in the app — picture, sound, video bitrate and codec, wireless broadcast, boot mode, calibration and restore defaults.
+description: Every Trinet camera setting in the app — picture, sound, video bitrate and codec, camera clock, encryption, wireless broadcast, boot mode, calibration and restore defaults.
 ---
 
 # Camera settings
@@ -19,6 +19,10 @@ sample rate, the boot mode and *Restore defaults* still restart the camera.
 Brightness, contrast, saturation, sharpness, gain, white balance (automatic or a colour
 temperature), manual exposure, and the status light.
 
+**Temporal noise reduction** (Trinet Stereo GS, camera firmware 0.5.10 or newer, app 0.5.4) smooths
+grain across frames: less grain in still and low-light scenes, but fast motion can leave faint
+trails. Off by default. Applies after the camera restarts.
+
 ## Sound
 
 On cameras with microphones: mute, automatic gain, gain level and sample rate (16, 44.1 or 48 kHz). Most cameras also have a [hardware mute switch](../get-started/mute-switch.md); some newer Stereo and Stereo GS cameras don't, so use this setting to mute them.
@@ -31,7 +35,7 @@ On cameras with microphones: mute, automatic gain, gain level and sample rate (1
 | **Recording codec** | **H.264** or **H.265** for recordings the camera writes to its own card. Applies from the next take, no restart. The live USB stream is always H.264. Needs camera firmware 0.5.7 or newer on stereo cameras (0.5.9 on Mono). |
 | **Exposure range** | Minimum and maximum exposure time, 0.05–250 ms. The maximum is a hard limit on every recording path, including the card. Under mains lighting the camera picks a flicker-free exposure when one fits under your maximum (10 ms at 50 Hz, 8.33 ms at 60 Hz); set the maximum shorter than that and the maximum wins, which can show some flicker. Applies at once. Needs camera firmware 0.5.16 and app 0.5.7 for the full range — earlier Stereo firmware used 0.1–25 ms on card recordings whatever you set. |
 | **Split recordings** | Off, 5, 10, 15, 30 or 60 minutes — also called **chunking**. Cameras ordered that way are set at the factory, with lengths up to 240 minutes. A long recording is saved as a series of takes of that length instead of one very large file, so a problem costs you one take rather than everything. Applies from the next recording, no restart. Expect a pause of 10–20 seconds between takes. [How to set it](#set-split-recordings-chunking). |
-| **Location** | Mains frequency, 50 or 60 Hz, to avoid flicker under artificial light. Choose your country's mains frequency. Applies at once. |
+| **Location** | Mains frequency, 50 or 60 Hz, to avoid flicker under artificial light. Choose your country's mains frequency. Applies at once. Stereo and Stereo GS cameras default to 50 Hz (Stereo from firmware [0.5.17](../firmware/release-notes.md#0517)) — set 60 Hz in 60 Hz countries. |
 
 !!! tip "H.264 or H.265?"
     H.264 plays everywhere and decodes fastest — the best default for data pipelines. H.265 gives
@@ -83,6 +87,19 @@ until the camera was unplugged — set *Off* there.
 
 If the card says *Not available on this camera's firmware*, [update the camera
 firmware](../get-started/update-firmware.md) first.
+
+## Camera clock
+
+Shows the camera's time (UTC) and where it came from. The app sets the camera's clock from the
+phone **every time it connects** (app 0.5.6 or newer), so recordings made afterwards carry the right
+date; **Sync with this phone** sets it again straight away.
+
+The card also says whether the camera **keeps the time while switched off** — only cameras fitted
+with the clock accessory do. Other cameras forget the time when switched off (Stereo and Stereo GS
+with firmware [0.5.17](../firmware/release-notes.md#0517) or newer also when they restart), so
+connect them to the app before a recording session. If the card says the clock battery ran out,
+reconnect to set the time again. To fix the dates of takes already recorded, use the toolkit's
+[set recording time tool](../toolkit/set-recording-time.md).
 
 ## SD encryption
 

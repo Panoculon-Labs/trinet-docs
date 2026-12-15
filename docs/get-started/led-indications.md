@@ -18,8 +18,14 @@ The status light tells you what the camera is doing. Patterns: **solid**, **blin
 | <span class="led led-white"></span> White, solid — at start-up or after inserting a card | Starting up and processing earlier recordings (repairing any interrupted take) | **Don't power off.** Wait for green |
 | <span class="led led-green"></span> Green, solid | Ready | Tap the button to record |
 | <span class="led led-blue"></span> Blue, solid | Recording | Tap the button to stop |
-| <span class="led led-white"></span> White, solid — after stopping | Saving the take | **Don't power off or remove the card.** Wait for green |
+| <span class="led led-white"></span> White, solid — after stopping | Saving the take | **Don't power off or remove the card.** Wait for green (or yellow) |
+| <span class="led led-yellow"></span> Yellow, solid | Ready, but a take is on the card that could not be completely saved. It is safe to unplug; the camera tries again the next time it starts | You can keep recording. See [a take that was not completely saved](files-on-the-card.md#a-take-that-was-not-completely-saved) |
 | <span class="led led-red led-blink-slow"></span> Red, slow blink | Memory card missing, not detected, or removed | Power off, reseat or replace the card |
+
+!!! info "Green means saved"
+    With firmware [0.5.17 on Mono and 0.5.18 on Stereo and Stereo GS](../firmware/release-notes.md#0518),
+    the light turns green after a take only when the take is completely saved. Earlier firmware could
+    show green over a take that was not.
 
 !!! note "Recording colour"
     Blue is the standard recording colour. Some units are configured with a different recording
@@ -29,8 +35,9 @@ The status light tells you what the camera is doing. Patterns: **solid**, **blin
 
 | Light | Meaning | What to do |
 |---|---|---|
-| <span class="led led-red led-blink-fast"></span> Red, fast blink, **stays** (Mono) | Memory card full. The take was saved and recording stopped | Replace the card, then disconnect and reconnect power |
-| <span class="led led-red led-blink-fast"></span> Red, fast blink for about 3 s, then green (Stereo) | The take ended: memory card full, or recording could not continue | Free up or replace the card; tap to try again |
+| <span class="led led-red led-blink-fast"></span> Red, fast blink, **stays** (Mono) | Memory card full, or formatted FAT32. The take was saved and recording stopped | Insert a card with free space, formatted exFAT; the light turns green within a few seconds. (Before firmware 0.5.17, also disconnect and reconnect power) |
+| <span class="led led-red led-blink-fast"></span> Red, fast blink for about 3 s, then green or yellow (Stereo) | The take ended or could not start: memory card full, a FAT32 card, or no video reached the card for 20 seconds | Free up or replace the card (exFAT); tap to try again |
+| <span class="led led-red led-blink"></span> Three red blinks, then white, then green or yellow (Mono) | No video reached the card for 20 seconds, so the camera ended the take and saved what it had | Tap to record again. If it happens again, try another [card](../power-and-care/memory-cards.md) |
 | <span class="led led-red"></span> Red, solid for about 2 s, then green (Mono) | Recording could not start | Tap to try again; check the card |
 | <span class="led led-red"></span> Red, solid, **stays** | Internal fault | Disconnect and reconnect power. If it persists, [contact support](../support/index.md) |
 
